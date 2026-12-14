@@ -1,0 +1,64 @@
+ 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HJ STOCK RADAR PRO</title>
+<style>
+body {
+  background: #0b1120;
+  color: white;
+  font-family: sans-serif;
+  padding: 20px;
+}
+h1 { color: #00e5a0; font-size: 25px; }
+.panel {
+  background: #172235;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+button {
+  background: #00e5a0;
+  color: black;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  width: 100%;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>HJ STOCK RADAR PRO</h1>
+<p>주식 상승 감지 시스템</p>
+
+<div class="panel">
+<h3>시장 감지 조건</h3>
+<p>상승률: 5% 이상</p>
+<p>거래량 급증 감지</p>
+<p>거래대금 분석</p>
+<p>VWAP 분석</p>
+<p>최초 감지 종목: 최대 10개</p>
+</div>
+
+<div class="panel">
+<h3>시스템 상태</h3>
+<p id="status">데이터 연결 대기 중</p>
+<button onclick="start()">시스템 점검</button>
+</div>
+
+<div class="panel">
+<h3>실시간 감지 종목</h3>
+<p>주가 API 연결 필요</p>
+</div>
+
+<script>
+function start() {
+  document.getElementById("status").textContent =
+  "화면 정상 작동 / 주가 API 연결 대기 중";
+}
+</script>
+</body>
+</html>
