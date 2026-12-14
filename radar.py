@@ -22,7 +22,7 @@ for zone, symbols in groups.items():
             base = df.Volume.iloc[-21:-1].mean()
             ratio = last.Volume/base if base>0 else 0
             change = (last.Close/df.Close.iloc[-2]-1)*100
-            if change>=1 and ratio>=2:
+            if change>=5 and ratio>=2:
                 alerts.append(f"{symbol}: 5분 +{change:.2f}%, 거래량 {ratio:.1f}배")
         except Exception as exc:
             print(symbol, type(exc).__name__)
