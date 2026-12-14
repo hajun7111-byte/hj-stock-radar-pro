@@ -28,11 +28,8 @@ for zone, symbols in groups.items():
             print(symbol, type(exc).__name__)
 if test: alerts.insert(0,"HJ STOCK RADAR 연결 테스트")
 if alerts:
-    token = os.getenv("KAKAO_ACCESS_TOKEN")
-    if not token: raise SystemExit("Missing KAKAO_ACCESS_TOKEN")
-    template = {"object_type":"text","text":"\n".join(alerts)[:200],"link":{"web_url":"https://finance.yahoo.com/","mobile_web_url":"https://finance.yahoo.com/"}}
-    response = requests.post("https://kapi.kakao.com/v2/api/talk/memo/default/send",headers={"Authorization":"Bearer "+token},data={"template_object":json.dumps(template)},timeout=20)
+    topic = "hj-radar-8c4e71f9b2d643a5a9f037ce612bd804"
+    response = requests.post("https://ntfy.sh/"+topic, data="\n".join(alerts).encode("utf-8"), headers={"Title":"HJ Stock Radar"}, timeout=20)
     response.raise_for_status()
-    if response.json().get("result_code") != 0: raise SystemExit("Kakao delivery failed")
 else:
     print("No signals")
